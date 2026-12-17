@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KTG 접수 링크</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#1d1a19;--muted:#857c77;--line:#e4e8f0;--red:#1f4fd8;--red2:#edf2ff;--ink:#152238;--green:#0f9d6b}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+.top{background:var(--red);color:#fff;padding:28px 18px 70px}
+.top-in{width:min(1040px,100%);margin:auto}
+.tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.14em;background:rgba(255,255,255,.18);padding:5px 10px;border-radius:999px}
+.top h1{margin:12px 0 4px;font-size:32px;font-weight:900;letter-spacing:-.04em}
+.top p{margin:0;font-size:14px;opacity:.85}
+.wrap{width:min(1040px,100%);margin:-48px auto 0;padding:0 14px 60px}
+.bar{position:sticky;top:0;z-index:10;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(60,20,20,.08);display:flex;flex-direction:column;gap:10px}
+.search{display:flex;align-items:center;gap:8px;background:#eff2f8;border-radius:11px;padding:0 12px}
+.search svg{flex:none;color:var(--muted)}
+.search input{flex:1;border:0;background:transparent;font-size:15px;padding:12px 0;outline:none;color:var(--text);font-family:inherit}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;color:#5b524e;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.group{margin-top:24px}
+.group h2{display:flex;align-items:baseline;gap:8px;margin:0 4px 10px;font-size:13px;font-weight:900;letter-spacing:.06em;color:#9b908a}
+.group h2 span{font-size:12px;font-weight:800;color:#c4b9b3}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:7px 0;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.acc:hover{border-color:#e3d6ce;box-shadow:0 6px 20px rgba(60,20,20,.06)}
+.acc[open]{border-color:#c4d2f5}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:15px 14px 15px 16px;user-select:none}
+summary::-webkit-details-marker{display:none}
+.name{font-weight:850;font-size:15px;letter-spacing:-.03em}
+.cnt{font-size:11px;font-weight:800;color:var(--muted);background:#eff2f8;border-radius:6px;padding:4px 7px}
+.arr{margin-left:auto;width:28px;height:28px;border-radius:9px;background:#eff2f8;display:flex;align-items:center;justify-content:center;color:#8a807a;transition:transform .2s,background .2s}
+.acc[open] .arr{transform:rotate(180deg);background:var(--red2);color:var(--red)}
+.rows{border-top:1px solid var(--line);background:#fdfbfa;padding:6px 10px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.info{flex:1;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cap{flex:none;font-size:11px;font-weight:900;color:var(--red);background:var(--red2);border-radius:6px;padding:4px 7px}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--muted)}
+.acts{flex:none;display:flex;gap:6px}
+.acts .btn{padding:8px 12px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tools .btn{padding:9px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;padding:10px;font-size:13px;font-weight:850;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:#fff;color:#4a423f;font-family:inherit}
+.btn.go{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.go:hover{background:#000}
+.btn.done{background:var(--green);border-color:var(--green);color:#fff}
+.empty{display:none;text-align:center;color:var(--muted);padding:50px 0;font-weight:700}
+footer{text-align:center;color:#b3aaa4;font-size:12px;margin-top:40px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:520px){.top h1{font-size:26px}.acts .btn{padding:8px 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in"><span class="tag">KTG ONLINE</span><h1>KTG 접수 링크</h1><p>기종을 검색하거나 분류를 골라 접수 페이지를 여세요.</p></div></div>
+<div class="wrap">
+  <div class="bar">
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="기종명 또는 모델명 검색 (예: 플립8, AIP18P)" autocomplete="off"></label>
+    <div class="chips" id="chips"></div>
+    <div class="tools"><button class="btn" id="openAll">전체 펼치기</button><button class="btn" id="closeAll">전체 접기</button></div>
+  </div>
+  <main id="list"></main>
+  <div class="empty" id="empty">검색 결과가 없습니다.</div>
+  <footer>KTG 링크 모음</footer>
+</div>
+<div class="toast" id="toast">링크 복사 완료</div>
+<script>
+const U=id=>'https://online.kt.com/itg/online/index.do?prdcId='+id;
+const DATA=[
+{"g": "인터넷 · 기타", "items": [
+["인터넷베이직+모든G", "", "", "C29C8D7D-CBFC-47E4-A1E0-061F8AC5DF65"], 
+["인터넷에센스+모든G", "", "", "5B94B1DD-A9F7-49F4-AF67-A36A98DC0A02"], 
+["중고 MNP", "", "", "6B0C3538-B441-47C9-B333-BE3BF9696449"]]}, 
+{"g": "iPhone 18", "items": [
+["아이폰18 프로맥스", "256GB", "AIP18PM-256", "6AAD30B6-093C-41C8-8028-07B20044483E"], 
+["아이폰18 프로맥스", "512GB", "AIP18PM-512", "2E768D61-2783-498C-8C0D-FC71A797EFD8"], 
+["아이폰18 프로맥스", "1TB", "AIP18PM-1T", "B6D1D7FA-E6F2-4B55-A9C5-90F1607F96F6"], 
+["아이폰18 프로맥스", "2TB", "AIP18PM-2T", "D5B125C1-67C2-480F-B734-AF6EA8241541"], 
+["아이폰18 프로", "256GB", "AIP18P-256", "44139539-C600-47C9-BDDD-AB278AD40E1E"], 
+["아이폰18 프로", "512GB", "AIP18P-512", "FBE406BB-22AB-492D-89DA-4EACD7DD19EB"], 
+["아이폰18 프로", "1TB", "AIP18P-1T", "0082A54B-92CA-440B-BC67-9D4D660A7143"], 
+["아이폰18 프로", "2TB", "AIP18P-2T", "62437000-DFA3-420C-9157-A18DBCFEE6D7"], 
+["아이폰18 듀오", "256GB", "AIPD-256", "69AC85FC-2EE8-462E-8A80-C2AAB10C4B28"], 
+["아이폰18 듀오", "512GB", "AIPD-512", "C8CFEC30-6ECE-4A50-A799-3E1B5A5A5C4F"], 
+["아이폰18 듀오", "1TB", "AIPD-1T", "28A616C1-BFA4-4546-A49B-DDF1635903E3"], 
+["아이폰18 듀오", "2TB", "AIPD-2T", "F4881A6B-771D-433E-B6AC-9C4CA6ACFAD4"]]}, 
+{"g": "iPhone 17", "items": [
+["아이폰17 프로맥스", "256GB", "AIP17PM-256", "D273D77E-5B48-420F-A2B4-F91BB3DAE19D"], 
+["아이폰17 프로맥스", "512GB", "AIP17PM-512", "13B2D4A0-E536-4B00-B077-6C49C5E234F1"], 
+["아이폰17 프로맥스", "2TB", "AIP17PM-2T", "E3A86F32-3342-4EB2-9EF7-024B10AC01BD"], 
+["아이폰17 프로", "256GB", "AIP17P-256", "D2FAD95F-3D66-4DBC-969B-C8A9B6BE79D7"], 
+["아이폰17 프로", "512GB", "AIP17P-512", "D2E0B720-9E48-4540-BC28-EE01C8DBBE79"], 
+["아이폰17 프로", "1TB", "AIP17P-1T", "2A9D99D6-9C79-473F-B507-355736B6E98F"], 
+["아이폰17e", "256GB", "AIP17E-256", "3048A8BE-7680-4600-8F23-B14712B650C2"], 
+["아이폰17e", "512GB", "AIP17E-512", "4851673C-62FC-41EB-BA67-C08640C8F0BF"], 
+["아이폰17", "256GB", "AIP17-256", "F67B9B8E-D44C-4DE2-A324-A93459E81167"], 
+["아이폰17", "256GB NEW", "AIP17-256-NEW", "C79E0D93-7AB2-4CB3-B95B-61E9FEBEF397"], 
+["아이폰17", "512GB", "AIP17-512", "08B7ECA4-75C9-4A73-8231-E49397E5CECB"], 
+["아이폰17", "512GB NEW", "AIP17-512-NEW", "808553FB-A095-4546-A25D-FA7DEC003920"], 
+["아이폰17 에어", "256GB", "AIPA-256", "3026622D-30EC-4C18-AFD2-9292BAFDF3AA"], 
+["아이폰17 에어", "512GB", "AIPA-512", "C0DC0729-63E5-4D89-B823-2978F0C61C5A"], 
+["아이폰17 에어", "1TB", "AIPA-1T", "A1E10CEF-733C-4EEE-A8BB-56211313DA86"]]}, 
+{"g": "Galaxy S26", "items": [
+["갤럭시S26 울트라", "256GB", "SM-S948NK", "E690DA82-1881-4690-ACAE-F4DCDBA838D8"], 
+["갤럭시S26 울트라", "256GB NEW", "SM-S948NK_NEW", "05A06026-C9BF-4321-B76B-8CF101E7D4C6"], 
+["갤럭시S26 울트라", "512GB", "SM-S948NK512", "A7B25288-6768-480F-A873-84CB30D7881E"], 
+["갤럭시S26 울트라", "512GB NEW", "SM-S948NK512_NEW", "C6CCFBEB-DF83-4CB3-A5A0-F16B92C6D335"], 
+["갤럭시S26 울트라", "1TB", "SM-S948NK1T", "46FCA823-8AA7-4CBC-BD90-9909CB9C86A6"], 
+["갤럭시S26 울트라", "1TB NEW", "SM-S948NK1T_NEW", "11B6AFC1-B844-4EB9-8901-8218575558BD"], 
+["갤럭시S26 플러스", "256GB", "SM-S947NK", "5240DFF7-97F0-4EAB-9D50-809736695BF0"], 
+["갤럭시S26 플러스", "256GB NEW", "SM-S947NK_NEW", "88F6A9B0-E49B-4854-9BC7-756550F7BE56"], 
+["갤럭시S26 플러스", "512GB", "SM-S947NK512", "759DF420-26AA-4582-A058-C2C87F5EEB75"], 
+["갤럭시S26 플러스", "512GB NEW", "SM-S947NK512_NEW", "BABFC212-9F91-4F62-91AA-39D46A72340E"], 
+["갤럭시S26", "256GB", "SM-S942NK", "B3E73BF2-F639-4F8F-AE6E-4F30ABE663D5"], 
+["갤럭시S26", "256GB NEW", "SM-S942NK_NEW", "7CE1924A-8B15-4B09-8CDD-68452347848C"], 
+["갤럭시S26", "512GB", "SM-S942NK512", "CA1805C4-EAEF-4304-9096-8A470538FF2A"], 
+["갤럭시S26", "512GB NEW", "SM-S942NK512_NEW", "D67A1D44-76B6-4BDF-A4F1-8F900659515C"], 
+["갤럭시S26 FE", "", "SM-S741NK", "385E5F8F-53E5-4B7B-A975-DF01F8ECC292"]]}, 
+{"g": "Galaxy S25", "items": [
+["갤럭시S25 엣지", "256GB", "SM-S937NK", "A60F7EF9-00CA-4E2F-97AF-49937B82E160"], 
+["갤럭시S25 엣지", "512GB", "SM-S937NK512", "A265F124-9C1B-4DD6-BEFE-48EBEBE6824E"], 
+["갤럭시S25 플러스", "256GB", "SM-S936NK", "0515F17C-7587-4232-8233-D134833182D0"], 
+["갤럭시S25 플러스", "512GB", "SM-S936NK512", "62C3A188-A1A6-4E1C-BD99-F938E984B022"], 
+["갤럭시S25", "256GB", "SM-S931NK", "3FAFA89F-ED67-493F-8E17-7C0EA54F69D4"], 
+["갤럭시S25", "512GB", "SM-S931NK512", "7A2457B7-2ECD-46DB-BADB-7D84F0C00D03"], 
+["갤럭시S25 FE", "", "SM-S731NK", "251BED18-8D68-4FC6-A91B-4ACAE7F829E8"]]}, 
+{"g": "Galaxy Z", "items": [
+["갤럭시Z 폴드8 울트라", "256GB", "SM-F976NK", "8A1E708D-7FB4-4DC7-8893-F7C118BE338D"], 
+["갤럭시Z 폴드8 울트라", "512GB", "SM-F976NK512", "9F62FDD4-F6AA-4FA8-87D8-819EAD584724"], 
+["갤럭시Z 폴드8 울트라", "1TB", "SM-F976NK1T", "CEDEF87A-7D53-474E-B462-A5278B723523"], 
+["갤럭시Z 폴드8 와이드", "256GB", "SM-F971NK", "F25E31D2-65F6-422C-8DEB-95172E7B4565"], 
+["갤럭시Z 폴드8 와이드", "512GB", "SM-F971NK512", "FA61820F-B88B-48E2-9D6D-5F6FB534B8ED"], 
+["갤럭시Z 폴드8 와이드", "1TB", "SM-F971NK1T", "D7290856-99B6-4F96-A28B-307275CECFDF"], 
+["갤럭시Z 폴드7", "256GB", "SM-F966NK", "A4CA7671-BF39-4D96-8B20-F7840EFD9A29"], 
+["갤럭시Z 폴드7", "512GB", "SM-F966NK512", "BCBB5BF9-EFA5-4DF3-BF28-48C1852D726C"], 
+["갤럭시Z 플립8", "256GB", "SM-F776NK", "0E4DEA5B-A078-435E-B7FB-A0919BDE8A2A"], 
+["갤럭시Z 플립8", "512GB", "SM-F776NK512", "966C9982-6401-4C32-BFE2-54CBE78BD246"], 
+["갤럭시Z 플립7", "256GB", "SM-F766NK", "5DC44050-DC99-42A0-AC95-5C2ABD9A752C"], 
+["갤럭시Z 플립7", "512GB", "SM-F766NK512", "CE7CC060-D961-4D2E-AEA2-ED0DF56C4139"]]}, 
+{"g": "Galaxy A · 점프 · 키즈", "items": [
+["폼폼푸린 키즈폰", "", "SM-A175NK-KP", "65DEBD8C-2068-49CC-90D7-00300244A8AD"], 
+["갤럭시A17", "", "SM-A175NK", "9FA6144C-F9AA-4465-8E7F-CA6C5189EAF1"], 
+["갤럭시 점프4 MOM", "", "SM-M366K-MOM", "83437850-7A5E-4544-A1E6-D8BE13A27B43"], 
+["갤럭시 점프4", "", "SM-M366K", "29DFBCF4-8357-4CF9-8CEF-64E49E6CE6CB"], 
+["AT-M130K", "", "AT-M130K", "4ADD73E3-6EB0-4B15-A7B4-0B00436FED99"]]}];
+const $=id=>document.getElementById(id),list=$('list'),chips=$('chips'),q=$('q'),empty=$('empty'),toast=$('toast');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+let cat='전체';
+function render(){
+  const k=q.value.trim().toLowerCase().replace(/\s+/g,'');let n=0;
+  list.innerHTML=DATA.filter(d=>cat==='전체'||d.g===cat).map(d=>{
+    const its=d.items.filter(i=>!k||(i[0]+i[1]+i[2]).toLowerCase().replace(/\s+/g,'').includes(k));
+    if(!its.length)return'';n+=its.length;
+    const models=[];its.forEach(i=>{let m=models.find(x=>x.nm===i[0]);if(!m)models.push(m={nm:i[0],rows:[]});m.rows.push(i)});
+    return`<section class="group"><h2>${esc(d.g)}<span>${its.length}</span></h2>${models.map(m=>`<details class="acc"${k?' open':''}><summary><span class="name">${esc(m.nm)}</span>${m.rows.length>1?`<span class="cnt">${m.rows.length}개</span>`:''}<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="rows">${m.rows.map(([nm,cap,code,id])=>`<div class="row"><div class="info">${cap?`<span class="cap">${esc(cap)}</span>`:''}<span class="code">${esc(code||'접수 링크')}</span></div><div class="acts"><a class="btn go" href="${U(id)}" target="_blank" rel="noopener">접수 열기</a><button class="btn cp" data-u="${U(id)}">복사</button></div></div>`).join('')}</div></details>`).join('')}</section>`;
+  }).join('');
+  empty.style.display=n?'none':'block';
+}
+$('openAll').onclick=()=>list.querySelectorAll('details').forEach(d=>d.open=true);
+$('closeAll').onclick=()=>list.querySelectorAll('details').forEach(d=>d.open=false);
+chips.innerHTML=['전체',...DATA.map(d=>d.g)].map(c=>`<button class="chip${c===cat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));render()};
+q.oninput=render;
+let tt;
+list.onclick=async e=>{const b=e.target.closest('.cp');if(!b)return;const u=b.dataset.u;
+  try{await navigator.clipboard.writeText(u)}catch{const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+  b.classList.add('done');b.textContent='복사됨';setTimeout(()=>{b.classList.remove('done');b.textContent='복사'},1400);
+  toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1400)};
+render();
+</script>
+</body>
+</html>
